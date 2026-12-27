@@ -843,7 +843,7 @@ export function TestsView() {
     <div className="mb-8">
       <h1 className="font-display text-3xl font-semibold">الاختبارات</h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        رياضيات الصف الثالث الإعدادي{unit ? ` — ${unitLabel}` : ""}
+        اختبارات الصف الثالث الإعدادي{unit ? ` — ${unitLabel}` : ""}
       </p>
     </div>
   );
@@ -1101,7 +1101,7 @@ export function TestsView() {
             role="status"
             className="mt-4 rounded-md border border-border bg-muted/40 px-4 py-3 text-sm"
           >
-            معلومة عن الرياضيات: {mathFact}
+            معلومة سريعة: {mathFact}
           </p>
         )}
 
