@@ -27,7 +27,6 @@ export const Route = createFileRoute("/")({
           "Science Empire منصة تعليمية تفاعلية للصف الثالث الإعدادي، تضم اختبارات ومساعدًا ذكيًا اسمه MODY ومجتمعًا للطلاب.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://science-empire.vercel.app/" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Science Empire | منصة العلوم للصف الثالث الإعدادي" },
       {
@@ -36,7 +35,6 @@ export const Route = createFileRoute("/")({
           "Science Empire منصة تعليمية تفاعلية للصف الثالث الإعدادي، تضم اختبارات ومساعدًا ذكيًا اسمه MODY ومجتمعًا للطلاب.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://science-empire.vercel.app/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -44,7 +42,6 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "WebApplication",
           name: "Science Empire",
-          url: "https://science-empire.vercel.app/",
           applicationCategory: "EducationalApplication",
           operatingSystem: "Web",
           description:
