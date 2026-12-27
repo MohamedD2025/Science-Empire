@@ -21,9 +21,9 @@ import {
 export const Route = createFileRoute("/teacher")({
   head: () => ({
     meta: [
-      { title: "المدرس | Math Empire" },
-      { name: "description", content: "لوحة المدرس لإدارة حسابات الطلاب في Math Empire." },
-      { property: "og:title", content: "المدرس | Math Empire" },
+      { title: "المدرس | Science Empire" },
+      { name: "description", content: "لوحة المدرس لإدارة حسابات الطلاب في Science Empire." },
+      { property: "og:title", content: "المدرس | Science Empire" },
       { property: "og:description", content: "دخول المدرس لإدارة الطلاب." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
