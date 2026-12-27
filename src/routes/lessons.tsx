@@ -14,12 +14,12 @@ import { signLessonFiles } from "@/lib/lessons.functions";
 export const Route = createFileRoute("/lessons")({
   head: () => ({
     meta: [
-      { title: "الدرس في نقط | Math Empire" },
+      { title: "الدرس في نقط | Science Empire" },
       {
         name: "description",
-        content: "ملخصات دروس رياضيات الصف الثالث الإعدادي في نقاط من المدرس.",
+        content: "ملخصات الدروس في نقاط يضيفها المدرس.",
       },
-      { property: "og:title", content: "الدرس في نقط | Math Empire" },
+      { property: "og:title", content: "الدرس في نقط | Science Empire" },
       { property: "og:description", content: "ملخصات الدروس والملفات من المدرس." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
