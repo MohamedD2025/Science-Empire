@@ -14,41 +14,41 @@ const AuthScreen = lazy(() => import("./auth").then((module) => ({ default: modu
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Math Empire | اختبارات رياضيات الصف الثالث الإعدادي" },
+      { title: "Science Empire | منصة العلوم للصف الثالث الإعدادي" },
       {
         name: "description",
         content:
-          "Math Empire منصة لتعلم الرياضيات لطلاب الصف الثالث الإعدادي: اختبارات سهلة ومتوسطة وصعبة، ومساعد ذكي اسمه MODY، ومجتمع لطلاب الرياضيات.",
+          "Science Empire منصة تعليمية تفاعلية للصف الثالث الإعدادي، تضم اختبارات ومساعدًا ذكيًا اسمه MODY ومجتمعًا للطلاب.",
       },
-      { property: "og:title", content: "Math Empire | اختبارات رياضيات الصف الثالث الإعدادي" },
+      { property: "og:title", content: "Science Empire | منصة العلوم للصف الثالث الإعدادي" },
       {
         property: "og:description",
         content:
-          "Math Empire منصة لتعلم الرياضيات لطلاب الصف الثالث الإعدادي: اختبارات سهلة ومتوسطة وصعبة، ومساعد ذكي اسمه MODY، ومجتمع لطلاب الرياضيات.",
+          "Science Empire منصة تعليمية تفاعلية للصف الثالث الإعدادي، تضم اختبارات ومساعدًا ذكيًا اسمه MODY ومجتمعًا للطلاب.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://mathempire.lovable.app/" },
+      { property: "og:url", content: "https://science-empire.vercel.app/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Math Empire | اختبارات رياضيات الصف الثالث الإعدادي" },
+      { name: "twitter:title", content: "Science Empire | منصة العلوم للصف الثالث الإعدادي" },
       {
         name: "twitter:description",
         content:
-          "Math Empire منصة لتعلم الرياضيات لطلاب الصف الثالث الإعدادي: اختبارات سهلة ومتوسطة وصعبة، ومساعد ذكي اسمه MODY، ومجتمع لطلاب الرياضيات.",
+          "Science Empire منصة تعليمية تفاعلية للصف الثالث الإعدادي، تضم اختبارات ومساعدًا ذكيًا اسمه MODY ومجتمعًا للطلاب.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://mathempire.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://science-empire.vercel.app/" }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          name: "Math Empire",
-          url: "https://mathempire.lovable.app/",
+          name: "Science Empire",
+          url: "https://science-empire.vercel.app/",
           applicationCategory: "EducationalApplication",
           operatingSystem: "Web",
           description:
-            "Math Empire منصة لتعلم الرياضيات لطلاب الصف الثالث الإعدادي: اختبارات سهلة ومتوسطة وصعبة، ومساعد ذكي اسمه MODY، ومجتمع لطلاب الرياضيات.",
+            "Science Empire منصة تعليمية تفاعلية للصف الثالث الإعدادي، تضم اختبارات ومساعدًا ذكيًا اسمه MODY ومجتمعًا للطلاب.",
         }),
       },
     ],
@@ -75,7 +75,7 @@ function HomePage() {
     return (
       <main className="hero-surface flex min-h-screen flex-col items-center justify-center gap-3 px-5 text-center">
         <span className="h-6 w-6 animate-spin rounded-full border-2 border-border border-t-primary" />
-        <p className="text-sm text-muted-foreground">Loading Math Empire…</p>
+        <p className="text-sm text-muted-foreground">Loading Science Empire…</p>
       </main>
     );
   }
