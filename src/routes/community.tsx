@@ -48,12 +48,12 @@ import { ShieldCheck } from "lucide-react";
 export const Route = createFileRoute("/community")({
   head: () => ({
     meta: [
-      { title: "Math Students Community | Math Empire" },
+      { title: "Math Students Community | Science Empire" },
       {
         name: "description",
-        content: "مجتمع طلاب الرياضيات — ask math questions, share solutions and study files.",
+        content: "مجتمع الطلاب — ask math questions, share solutions and study files.",
       },
-      { property: "og:title", content: "Math Students Community | Math Empire" },
+      { property: "og:title", content: "Math Students Community | Science Empire" },
       {
         property: "og:description",
         content:
@@ -590,10 +590,10 @@ function CommunityPage() {
           <div>
             <h1 className="text-3xl font-semibold">المجتمع</h1>
             <p className="mt-1 text-lg font-medium text-primary" dir="rtl">
-              مجتمع طلاب الرياضيات
+              مجتمع الطلاب
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              اسأل عن الرياضيات، شارك الشروحات والحلول وملفات المذاكرة.
+              شارك الأسئلة والشروحات وملفات المذاكرة مع زملائك.
             </p>
             {teacherToken ? (
               <button
