@@ -7,15 +7,15 @@ import { TestHistory } from "@/components/TestHistory";
 export const Route = createFileRoute("/history")({
   head: () => ({
     meta: [
-      { title: "Test history | Math Empire" },
+      { title: "Test history | Science Empire" },
       {
         name: "description",
-        content: "Review your Math Empire test results across Easy, Medium and Hard levels.",
+        content: "Review your Science Empire test results across Easy, Medium and Hard levels.",
       },
-      { property: "og:title", content: "Test history | Math Empire" },
+      { property: "og:title", content: "Test history | Science Empire" },
       {
         property: "og:description",
-        content: "Every Math Empire test you've taken and your scores, in one place.",
+        content: "Every Science Empire test you've taken and your scores, in one place.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
