@@ -52,8 +52,8 @@ export function AppHeader() {
           <Link to="/" className="flex min-w-0 flex-col items-start gap-1">
             <span className="flex min-w-0 items-center gap-2">
               <img
-                src="/icon-192-82.webp"
-                alt="Math Empire logo"
+                src="/science-empire.svg"
+                alt="Science Empire logo"
                 width={192}
                 height={192}
                 loading="eager"
@@ -62,10 +62,10 @@ export function AppHeader() {
                 className="h-10 w-auto"
               />
               <span
-                data-text="Math Empire"
+                data-text="Science Empire"
                 className="brand-diamond font-display text-lg font-semibold tracking-tight"
               >
-                Math Empire
+                Science Empire
               </span>
             </span>
             {session ? pointsBadge : null}
@@ -88,7 +88,7 @@ export function AppHeader() {
               className="w-[80vw] max-w-xs overflow-y-auto"
             >
               <SheetHeader>
-                <SheetTitle className="font-display">Math Empire</SheetTitle>
+                <SheetTitle className="font-display">Science Empire</SheetTitle>
               </SheetHeader>
               <nav
                 className="mt-6 flex flex-col gap-1 text-base"
