@@ -16,10 +16,10 @@ import {
 export const Route = createFileRoute("/feedback")({
   head: () => ({
     meta: [
-      { title: "تقييم التطبيق | Math Empire" },
-      { name: "description", content: "قيّم جميع أقسام Math Empire وساعدنا على تطوير تجربة أفضل." },
-      { property: "og:title", content: "تقييم التطبيق | Math Empire" },
-      { property: "og:description", content: "شاركنا تقييمك لكل أقسام Math Empire." },
+      { title: "تقييم التطبيق | Science Empire" },
+      { name: "description", content: "قيّم جميع أقسام Science Empire وساعدنا على تطوير تجربة أفضل." },
+      { property: "og:title", content: "تقييم التطبيق | Science Empire" },
+      { property: "og:description", content: "شاركنا تقييمك لكل أقسام Science Empire." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
@@ -151,7 +151,7 @@ function FeedbackPage() {
               تقييم شامل للتطبيق
             </h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              قيّم كل جزء في Math Empire؛ رأيك بيساعدنا نعرف إيه اللي شغال كويس وإيه اللي محتاج
+              قيّم كل جزء في Science Empire؛ رأيك بيساعدنا نعرف إيه اللي شغال كويس وإيه اللي محتاج
               تطوير.
             </p>
           </div>
@@ -162,7 +162,7 @@ function FeedbackPage() {
             <CheckCircle2 className="mx-auto h-12 w-12 text-primary" />
             <h2 className="mt-4 text-xl font-semibold">شكرًا لمشاركتك!</h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-muted-foreground">
-              تم إرسال تقييمك الشامل بنجاح. كل تقييم بيوصلنا بيساعدنا نحسّن Math Empire.
+              تم إرسال تقييمك الشامل بنجاح. كل تقييم بيوصلنا بيساعدنا نحسّن Science Empire.
             </p>
             <button
               type="button"
@@ -177,7 +177,7 @@ function FeedbackPage() {
             <section className="rounded-2xl border border-border bg-card/60 p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-semibold">تقييمك العام لـ Math Empire</h2>
+                  <h2 className="font-semibold">تقييمك العام لـ Science Empire</h2>
                   <p className="mt-1 text-xs text-muted-foreground">التقييم العام مطلوب</p>
                 </div>
                 <span className="text-sm font-semibold text-primary">
