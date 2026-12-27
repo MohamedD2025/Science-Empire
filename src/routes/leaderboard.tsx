@@ -10,15 +10,15 @@ import { useIdentities } from "@/lib/identity";
 export const Route = createFileRoute("/leaderboard")({
   head: () => ({
     meta: [
-      { title: "لوحة المتصدرين | Math Empire" },
+      { title: "لوحة المتصدرين | Science Empire" },
       {
         name: "description",
-        content: "ترتيب طلاب Math Empire حسب النقاط المكتسبة من الإجابات الصحيحة.",
+        content: "ترتيب طلاب Science Empire حسب النقاط المكتسبة من الإجابات الصحيحة.",
       },
-      { property: "og:title", content: "لوحة المتصدرين | Math Empire" },
+      { property: "og:title", content: "لوحة المتصدرين | Science Empire" },
       {
         property: "og:description",
-        content: "ترتيب الطلاب حسب مجموع النقاط في اختبارات الرياضيات.",
+        content: "ترتيب الطلاب حسب مجموع النقاط في الاختبارات.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
