@@ -19,16 +19,16 @@ import {
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "عن المنصة | Math Empire" },
+      { title: "عن المنصة | Science Empire" },
       {
         name: "description",
         content:
-          "اكتشف Math Empire: منصة مذاكرة رياضيات الصف الثالث الإعدادي، والاختبارات، وMODY، والدردشة، والمجتمع، وأدوات المدرس.",
+          "اكتشف Science Empire: منصة تعليمية تفاعلية تضم الاختبارات، وMODY، والدردشة، والمجتمع، وأدوات المدرس.",
       },
-      { property: "og:title", content: "عن المنصة | Math Empire" },
+      { property: "og:title", content: "عن المنصة | Science Empire" },
       {
         property: "og:description",
-        content: "كل ما تحتاج معرفته عن أقسام Math Empire وطرق استخدامها.",
+        content: "كل ما تحتاج معرفته عن أقسام Science Empire وطرق استخدامها.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://math-empire-two.vercel.app/about" },
@@ -60,8 +60,8 @@ const features = [
   },
   {
     icon: Bot,
-    title: "MODY — مساعد الرياضيات الذكي",
-    body: "اسأل MODY عن مسائل رياضيات الصف الثالث الإعدادي، أو ابعت صورة للمسألة، واكتب سؤالك أو استخدم الإدخال الصوتي. هدفه يشرح الفكرة بمثال عملي من الحياة الأول، وبعدها يوضّح القاعدة والحل خطوة بخطوة، ويساعدك تراجع محاولتك وتفهم الغلط. تقدر تبدأ محادثة جديدة وترجع لمحادثتك المحفوظة.",
+    title: "MODY — المساعد الذكي",
+    body: "اسأل MODY عن سؤالك الدراسي، أو ابعت صورة للسؤال، واكتب سؤالك أو استخدم الإدخال الصوتي. هدفه يشرح الفكرة بمثال عملي من الحياة الأول، وبعدها يوضّح القاعدة والحل خطوة بخطوة، ويساعدك تراجع محاولتك وتفهم الغلط. تقدر تبدأ محادثة جديدة وترجع لمحادثتك المحفوظة.",
     href: "/mody",
     link: "افتح MODY",
   },
@@ -88,7 +88,7 @@ const features = [
   },
   {
     icon: Users,
-    title: "مجتمع طلاب الرياضيات",
+    title: "مجتمع الطلاب",
     body: "انشر سؤالًا أو شرحًا أو حلًا أو نصيحة مذاكرة أو مراجعة، واكتب عنوانًا وتفاصيل وأضف وسومًا وملفات. زملاؤك يقدروا يردوا، ويصوّتوا للمنشورات، ويحددوا الردود المفيدة. وتقدر تتابع استطلاعات الرأي وتشارك فيها، وتبلّغ عن محتوى يحتاج مراجعة.",
     href: "/community",
     link: "ادخل المجتمع",
@@ -156,11 +156,11 @@ function AboutPage() {
         <header className="max-w-3xl">
           <p className="text-sm font-semibold text-primary">منصة تعليمية ومجتمع للمذاكرة</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-            عن <En>Math Empire</En>
+            عن <En>Science Empire</En>
           </h1>
           <p className="mt-5 text-base leading-8 text-muted-foreground">
-            <En>Math Empire</En> منصة لمساعدة طلاب الصف الثالث الإعدادي في مصر على مذاكرة الرياضيات
-            بطريقة منظمة وتفاعلية. هتلاقي فيها اختبارات على المنهج، ومساعد رياضيات ذكي اسمه{" "}
+            <En>Science Empire</En> منصة تعليمية لمساعدة طلاب الصف الثالث الإعدادي في مصر على المذاكرة
+            بطريقة منظمة وتفاعلية. هتلاقي فيها اختبارات على المنهج، ومساعد ذكي اسمه{" "}
             <En>MODY</En>، ومحتوى دراسي وفيديوهات، ومجتمع ودردشة مع زملائك، وأدوات للمدرس لمتابعة
             الطلاب وإضافة الأسئلة والمحتوى الدراسي.
           </p>
@@ -306,7 +306,7 @@ function AboutPage() {
             <article className="panel p-5">
               <h3 className="font-semibold">التثبيت على الجهاز</h3>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                لو المتصفح والجهاز بيدعموا تثبيت تطبيقات الويب، استخدم خيار تثبيت Math Empire للوصول
+                لو المتصفح والجهاز بيدعموا تثبيت تطبيقات الويب، استخدم خيار تثبيت Science Empire للوصول
                 إليه بسهولة من الشاشة الرئيسية.
               </p>
             </article>
@@ -331,7 +331,7 @@ function AboutPage() {
         <section className="mt-12 rounded-xl border border-primary/30 bg-primary/5 p-5 sm:p-6">
           <h2 className="text-lg font-semibold">مهم تعرف</h2>
           <p className="mt-2 text-sm leading-7 text-muted-foreground">
-            Math Empire أداة مساعدة للمذاكرة والتدريب، وليست بديلًا عن الكتاب المدرسي أو شرح المدرس.
+            Science Empire أداة مساعدة للمذاكرة والتدريب، وليست بديلًا عن الكتاب المدرسي أو شرح المدرس.
             استخدم MODY للمساعدة على الفهم، وراجع خطوات الحل بنفسك. وبعض الأقسام بتحتاج تسجيل
             الدخول، وبعض الخدمات الخارجية — مثل المساعد الذكي واستخراج الأسئلة — ممكن تتأثر بتوافر
             الخدمة وحدود الاستخدام.
@@ -339,7 +339,7 @@ function AboutPage() {
         </section>
 
         <section className="mt-12 border-t border-border pt-8">
-          <h2 className="text-2xl font-semibold">ابدأ رحلتك مع Math Empire</h2>
+          <h2 className="text-2xl font-semibold">ابدأ رحلتك مع Science Empire</h2>
           <p className="mt-2 text-sm leading-7 text-muted-foreground">
             اختار درس تراجعه، حل اختبارًا، اسأل MODY عن نقطة مش واضحة، وشارك زملاءك في المجتمع.
           </p>
