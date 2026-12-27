@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /history
+Disallow: /mody
+Disallow: /continue/
+Disallow: /auth
+
+Sitemap: https://mathempire.lovable.app/sitemap.xml

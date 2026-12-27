@@ -1,0 +1,517 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { HARD_BANK, type BankQuestion } from "@/lib/test-bank";
+import { mapTeacherQuestionForTest, selectAttemptQuestions } from "@/lib/test-question-pool";
+import {
+  getVaultLockUntil,
+  getVaultProgress,
+  isVaultLocked,
+  isVaultLockMarker,
+  isVaultCompletedMarker,
+  VAULT_COMPLETED_QUESTION_ID,
+  VAULT_LOCKOUT_QUESTION_ID,
+  VAULT_QUESTION_COUNT,
+  VAULT_REWARD_POINTS,
+} from "@/lib/vault-game.rules";
+
+const VAULT_DATABASE_LEVEL = "hard";
+
+function cairoDateKey() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Cairo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return part("year") + "-" + part("month") + "-" + part("day");
+}
+
+async function vaultAttemptId(userId: string, date: string) {
+  const secret = process.env["SUPABASE_SERVICE_ROLE_KEY"];
+  if (!secret) throw new Error("تعذّر تجهيز الخزنة حاليًا.");
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const signature = new Uint8Array(
+    await crypto.subtle.sign(
+      "HMAC",
+      key,
+      new TextEncoder().encode("vault-game-v2:" + userId + ":" + date),
+    ),
+  );
+  const bytes = signature.slice(0, 16);
+  bytes[6] = (bytes[6]! & 0x0f) | 0x50;
+  bytes[8] = (bytes[8]! & 0x3f) | 0x80;
+  const hex = [...bytes].map((value) => value.toString(16).padStart(2, "0")).join("");
+  return (
+    hex.slice(0, 8) +
+    "-" +
+    hex.slice(8, 12) +
+    "-" +
+    hex.slice(12, 16) +
+    "-" +
+    hex.slice(16, 20) +
+    "-" +
+    hex.slice(20)
+  );
+}
+
+function usernameFromClaims(claims: unknown) {
+  const value = claims as {
+    email?: string;
+    user_metadata?: { username?: string };
+  };
+  return value.user_metadata?.username || value.email?.split("@")[0] || "Member";
+}
+
+function shuffle<T>(items: T[]): T[] {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    const current = result[index]!;
+    result[index] = result[swapIndex]!;
+    result[swapIndex] = current;
+  }
+  return result;
+}
+
+async function loadTeacherHardQuestions(): Promise<BankQuestion[]> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("teacher_questions")
+    .select("id, lesson, text, options, answer, diagrams")
+    .eq("level", "hard");
+  if (error) throw new Error("تعذّر تحميل الأسئلة الصعبة.");
+  return (data ?? []).map((question) =>
+    mapTeacherQuestionForTest({
+      ...question,
+      options: question.options as string[],
+      diagrams: Array.isArray(question.diagrams) ? question.diagrams : [],
+    }),
+  );
+}
+
+async function questionsForIds(ids: number[]): Promise<BankQuestion[]> {
+  const builtInQuestions = HARD_BANK.filter((question) => ids.includes(question.id));
+  const teacherIds = [...new Set(ids.filter((id) => id < 0).map((id) => Math.abs(id)))];
+  let teacherQuestions: BankQuestion[] = [];
+
+  if (teacherIds.length > 0) {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin
+      .from("teacher_questions")
+      .select("id, lesson, text, options, answer, diagrams")
+      .eq("level", "hard")
+      .in("id", teacherIds);
+    if (error) throw new Error("تعذّر تحميل أسئلة الخزنة للتحقق من الإجابات.");
+    teacherQuestions = (data ?? []).map((question) =>
+      mapTeacherQuestionForTest({
+        ...question,
+        options: question.options as string[],
+        diagrams: Array.isArray(question.diagrams) ? question.diagrams : [],
+      }),
+    );
+  }
+
+  return selectAttemptQuestions(ids, builtInQuestions, teacherQuestions);
+}
+
+async function chooseFiveHardQuestions() {
+  const teacherQuestions = await loadTeacherHardQuestions();
+  const candidates = new Map<number, BankQuestion>();
+  for (const question of [...HARD_BANK, ...teacherQuestions]) {
+    if (
+      question.id !== VAULT_LOCKOUT_QUESTION_ID &&
+      question.options.length >= 2 &&
+      Number.isInteger(question.answer) &&
+      question.answer >= 0 &&
+      question.answer < question.options.length
+    ) {
+      candidates.set(question.id, question);
+    }
+  }
+  const chosen = shuffle([...candidates.values()]).slice(0, VAULT_QUESTION_COUNT);
+  if (chosen.length !== VAULT_QUESTION_COUNT) {
+    throw new Error("لا توجد خمسة أسئلة صعبة متاحة للخزنة حاليًا.");
+  }
+  return chosen.map((question) => question.id);
+}
+
+async function latestVaultLockout(userId: string) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("test_attempts")
+    .select("created_at")
+    .eq("user_id", userId)
+    .eq("level", VAULT_DATABASE_LEVEL)
+    .contains("question_ids", [VAULT_LOCKOUT_QUESTION_ID])
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) throw new Error("تعذّر التحقق من حالة قفل الخزنة.");
+  if (!data?.created_at || !isVaultLocked(data.created_at)) return null;
+  return getVaultLockUntil(data.created_at);
+}
+
+async function getOrCreateVaultAttempt(userId: string) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const id = await vaultAttemptId(userId, cairoDateKey());
+  const { data: existing, error: lookupError } = await supabaseAdmin
+    .from("test_attempts")
+    .select("id, user_id, level, question_ids, created_at")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (lookupError) throw new Error("تعذّر تحميل محاولة الخزنة.");
+  if (existing) {
+    if (
+      existing.user_id !== userId ||
+      existing.level !== VAULT_DATABASE_LEVEL ||
+      !Array.isArray(existing.question_ids)
+    ) {
+      throw new Error("بيانات محاولة الخزنة غير صالحة.");
+    }
+
+    if (isVaultLockMarker(existing.question_ids)) {
+      if (isVaultLocked(existing.created_at)) {
+        throw new Error("الخزنة مقفولة مؤقتًا. حاول بعد انتهاء مدة القفل.");
+      }
+      const nextQuestionIds = await chooseFiveHardQuestions();
+      const { data: restarted, error: restartError } = await supabaseAdmin
+        .from("test_attempts")
+        .update({ question_ids: nextQuestionIds, created_at: new Date().toISOString() })
+        .eq("id", id)
+        .eq("user_id", userId)
+        .eq("level", VAULT_DATABASE_LEVEL)
+        .filter("question_ids", "eq", "{" + VAULT_LOCKOUT_QUESTION_ID + "}")
+        .select("id, user_id, level, question_ids, created_at")
+        .maybeSingle();
+
+      if (restartError) throw new Error("تعذّر إعادة تجهيز الخزنة بعد انتهاء القفل.");
+      if (restarted) return restarted;
+
+      const { data: latest, error: latestError } = await supabaseAdmin
+        .from("test_attempts")
+        .select("id, user_id, level, question_ids, created_at")
+        .eq("id", id)
+        .single();
+      if (latestError || !latest) throw new Error("تعذّر تحميل محاولة الخزنة الجديدة.");
+      return latest;
+    }
+
+    if (
+      existing.question_ids.length > VAULT_QUESTION_COUNT ||
+      new Set(existing.question_ids).size !== existing.question_ids.length
+    ) {
+      throw new Error("تقدم الخزنة غير صالح. حاول تحديث الصفحة.");
+    }
+    return existing;
+  }
+
+  const questionIds = await chooseFiveHardQuestions();
+  const { error: insertError } = await supabaseAdmin.from("test_attempts").insert({
+    id,
+    user_id: userId,
+    level: VAULT_DATABASE_LEVEL,
+    question_ids: questionIds,
+  });
+
+  if (insertError && insertError.code !== "23505") {
+    throw new Error("تعذّر بدء لعبة الخزنة.");
+  }
+
+  const { data: attempt, error: attemptError } = await supabaseAdmin
+    .from("test_attempts")
+    .select("id, user_id, level, question_ids, created_at")
+    .eq("id", id)
+    .single();
+  if (attemptError || !attempt) throw new Error("تعذّر تجهيز أسئلة الخزنة.");
+  return attempt;
+}
+
+async function readVaultAttempt(userId: string, attemptId: string) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("test_attempts")
+    .select("id, user_id, level, question_ids, created_at")
+    .eq("id", attemptId)
+    .eq("user_id", userId)
+    .eq("level", VAULT_DATABASE_LEVEL)
+    .maybeSingle();
+  if (error || !data) throw new Error("محاولة الخزنة غير موجودة. حدّث الصفحة.");
+  return data;
+}
+
+function exactArrayFilter(ids: number[]) {
+  return "{" + ids.join(",") + "}";
+}
+
+export const getVaultGameState = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const lockedUntil = await latestVaultLockout(context.userId);
+    if (lockedUntil) {
+      return {
+        status: "locked" as const,
+        attemptId: null,
+        questions: [],
+        progress: 0,
+        lockedUntil,
+        rewardedNow: false,
+      };
+    }
+
+    const attempt = await getOrCreateVaultAttempt(context.userId);
+    const remainingIds = attempt.question_ids;
+    if (isVaultLockMarker(remainingIds)) {
+      return {
+        status: "locked" as const,
+        attemptId: null,
+        questions: [],
+        progress: 0,
+        lockedUntil: getVaultLockUntil(attempt.created_at),
+        rewardedNow: false,
+      };
+    }
+    if (isVaultCompletedMarker(remainingIds)) {
+      return {
+        status: "completed" as const,
+        attemptId: attempt.id,
+        questions: [],
+        progress: VAULT_QUESTION_COUNT,
+        lockedUntil: null,
+        rewardedNow: false,
+      };
+    }
+    const questions = await questionsForIds(remainingIds);
+    if (questions.length !== remainingIds.length) {
+      throw new Error("بعض أسئلة الخزنة لم تعد متاحة. حاول تحديث الصفحة.");
+    }
+    const progress = getVaultProgress(remainingIds);
+
+    return {
+      status: remainingIds.length === 0 ? ("completed" as const) : ("ready" as const),
+      attemptId: attempt.id,
+      questions: questions.map((question) => ({
+        id: question.id,
+        lesson: question.lesson,
+        text: question.text,
+        options: question.options,
+        diagrams: question.diagrams ?? [],
+      })),
+      progress,
+      lockedUntil: null,
+      rewardedNow: false,
+    };
+  });
+
+export const submitVaultAnswer = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((value) =>
+    z
+      .object({
+        attemptId: z.string().uuid(),
+        questionId: z.number().int(),
+        selected: z.string().max(500),
+      })
+      .parse(value),
+  )
+  .handler(async ({ data, context }) => {
+    const lockedUntil = await latestVaultLockout(context.userId);
+    if (lockedUntil) {
+      return {
+        correct: false,
+        lockedUntil,
+        progress: 0,
+        completed: false,
+        awarded: 0,
+      };
+    }
+
+    const expectedAttemptId = await vaultAttemptId(context.userId, cairoDateKey());
+    if (data.attemptId !== expectedAttemptId) {
+      throw new Error("انتهت صلاحية محاولة الخزنة. حدّث الصفحة لبدء محاولة اليوم.");
+    }
+
+    let attempt = await readVaultAttempt(context.userId, expectedAttemptId);
+    if (isVaultLockMarker(attempt.question_ids)) {
+      return {
+        correct: false,
+        lockedUntil: getVaultLockUntil(attempt.created_at),
+        progress: 0,
+        completed: false,
+        awarded: 0,
+      };
+    }
+    if (isVaultCompletedMarker(attempt.question_ids) || attempt.question_ids.length === 0) {
+      return {
+        correct: true,
+        lockedUntil: null,
+        progress: VAULT_QUESTION_COUNT,
+        completed: true,
+        awarded: 0,
+      };
+    }
+
+    if (!attempt.question_ids.includes(data.questionId)) {
+      throw new Error("السؤال ده مش ضمن أسئلة محاولتك الحالية.");
+    }
+
+    const questions = await questionsForIds([data.questionId]);
+    const question = questions[0];
+    if (!question) throw new Error("السؤال لم يعد متاحًا.");
+
+    if (question.options[question.answer] !== data.selected) {
+      const { data: lockedAttempt, error: lockError } = await supabaseAdminUpdateLock(
+        context.userId,
+        attempt.id,
+        attempt.question_ids,
+      );
+      if (lockError) throw new Error("تعذّر تسجيل قفل الخزنة.");
+      if (lockedAttempt) {
+        const nextLock = getVaultLockUntil(lockedAttempt.created_at);
+        return {
+          correct: false,
+          lockedUntil: nextLock,
+          progress: 0,
+          completed: false,
+          awarded: 0,
+        };
+      }
+
+      attempt = await readVaultAttempt(context.userId, expectedAttemptId);
+      if (isVaultLockMarker(attempt.question_ids)) {
+        return {
+          correct: false,
+          lockedUntil: getVaultLockUntil(attempt.created_at),
+          progress: 0,
+          completed: false,
+          awarded: 0,
+        };
+      }
+      if (!attempt.question_ids.includes(data.questionId)) {
+        return {
+          correct: true,
+          lockedUntil: null,
+          progress: getVaultProgress(attempt.question_ids),
+          completed:
+            isVaultCompletedMarker(attempt.question_ids) || attempt.question_ids.length === 0,
+          awarded: 0,
+        };
+      }
+      throw new Error("تغير تقدم الخزنة في نفس اللحظة. حدّث الصفحة وحاول مرة أخرى.");
+    }
+
+    for (let retry = 0; retry < 3; retry++) {
+      attempt = await readVaultAttempt(context.userId, expectedAttemptId);
+      const currentIds = attempt.question_ids;
+      if (isVaultCompletedMarker(currentIds)) {
+        return {
+          correct: true,
+          lockedUntil: null,
+          progress: VAULT_QUESTION_COUNT,
+          completed: true,
+          awarded: 0,
+        };
+      }
+      if (isVaultLockMarker(currentIds)) {
+        return {
+          correct: false,
+          lockedUntil: getVaultLockUntil(attempt.created_at),
+          progress: 0,
+          completed: false,
+          awarded: 0,
+        };
+      }
+      if (!currentIds.includes(data.questionId)) {
+        return {
+          correct: true,
+          lockedUntil: null,
+          progress: getVaultProgress(currentIds),
+          completed: currentIds.length === 0,
+          awarded: 0,
+        };
+      }
+
+      const remainingIds = currentIds.filter((id) => id !== data.questionId);
+      const isFinalAnswer = remainingIds.length === 0;
+      let total: number | null = null;
+
+      if (isFinalAnswer) {
+        const claims = context.claims as {
+          email?: string;
+          user_metadata?: { username?: string };
+        };
+        const username = claims.user_metadata?.username || claims.email?.split("@")[0] || "Member";
+        const { data: points, error: awardError } = await (
+          await import("@/integrations/supabase/client.server")
+        ).supabaseAdmin.rpc("award_points", {
+          _attempt_id: attempt.id,
+          _user_id: context.userId,
+          _question_id: data.questionId,
+          _points: VAULT_REWARD_POINTS,
+          _username: username,
+        });
+        if (awardError) throw new Error("تعذّر إضافة مكافأة الخزنة. حاول مرة أخرى.");
+        total = Number(points);
+      }
+
+      const { data: updated, error: updateError } = await (
+        await import("@/integrations/supabase/client.server")
+      ).supabaseAdmin
+        .from("test_attempts")
+        .update({ question_ids: isFinalAnswer ? [VAULT_COMPLETED_QUESTION_ID] : remainingIds })
+        .eq("id", attempt.id)
+        .eq("user_id", context.userId)
+        .eq("level", VAULT_DATABASE_LEVEL)
+        .filter("question_ids", "eq", exactArrayFilter(currentIds))
+        .select("question_ids")
+        .maybeSingle();
+
+      if (updateError) throw new Error("تعذّر حفظ تقدمك في الخزنة.");
+      if (updated) {
+        return {
+          correct: true,
+          lockedUntil: null,
+          progress: getVaultProgress(updated.question_ids),
+          completed: isVaultCompletedMarker(updated.question_ids),
+          awarded: isFinalAnswer ? VAULT_REWARD_POINTS : 0,
+          total,
+        };
+      }
+    }
+
+    attempt = await readVaultAttempt(context.userId, expectedAttemptId);
+    return {
+      correct: attempt.question_ids.length < VAULT_QUESTION_COUNT,
+      lockedUntil: null,
+      progress: getVaultProgress(attempt.question_ids),
+      completed: attempt.question_ids.length === 0,
+      awarded: 0,
+      total: null,
+    };
+  });
+
+async function supabaseAdminUpdateLock(userId: string, attemptId: string, questionIds: number[]) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("test_attempts")
+    .update({
+      question_ids: [VAULT_LOCKOUT_QUESTION_ID],
+      created_at: new Date().toISOString(),
+    })
+    .eq("id", attemptId)
+    .eq("user_id", userId)
+    .eq("level", VAULT_DATABASE_LEVEL)
+    .filter("question_ids", "eq", exactArrayFilter(questionIds))
+    .select("created_at")
+    .maybeSingle();
+  return { data, error };
+}
