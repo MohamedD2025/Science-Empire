@@ -638,10 +638,10 @@ function ExamPage() {
 export const Route = createFileRoute("/comprehensive-exam")({
   head: () => ({
     meta: [
-      { title: "امتحان بمؤقت | Math Empire" },
+      { title: "امتحان بمؤقت | Science Empire" },
       {
         name: "description",
-        content: "امتحان شامل من بنك أسئلة Math Empire مع مؤقت ومراجعة كاملة للإجابات.",
+        content: "امتحان شامل من بنك أسئلة Science Empire مع مؤقت ومراجعة كاملة للإجابات.",
       },
       { name: "robots", content: "noindex, nofollow" },
     ],
