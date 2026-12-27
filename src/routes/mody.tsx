@@ -19,8 +19,7 @@ export const Route = createFileRoute("/mody")({
       { title: "MODY | مساعدك الذكي" },
       {
         name: "description",
-        content:
-          "اسأل MODY عن سؤالك الدراسي أو أرفق صورة للسؤال.",
+        content: "اسأل MODY عن سؤالك الدراسي أو أرفق صورة للسؤال.",
       },
       { property: "og:title", content: "MODY | مساعدك الذكي" },
       {
@@ -272,8 +271,8 @@ function ModyPage() {
                 مساعدك الذكي
               </p>
               <p dir="rtl" className="mt-3 max-w-md text-center text-sm text-muted-foreground">
-                اسأل <bdi dir="ltr">MODY</bdi> عن سؤالك الدراسي أو أرفق صورة للسؤال،
-                وهيشرح لك طريقة الحل خطوة بخطوة.
+                اسأل <bdi dir="ltr">MODY</bdi> عن سؤالك الدراسي أو أرفق صورة للسؤال، وهيشرح لك طريقة
+                الحل خطوة بخطوة.
               </p>
 
               <div className="mt-6 flex w-full max-w-2xl flex-wrap justify-center gap-2">
