@@ -9,8 +9,7 @@ export const Route = createFileRoute("/auth")({
       { title: "تسجيل الدخول | Science Empire للعلوم" },
       {
         name: "description",
-        content:
-          "سجّل الدخول أو أنشئ حسابك في Science Empire لمتابعة الاختبارات وتقدمك الدراسي.",
+        content: "سجّل الدخول أو أنشئ حسابك في Science Empire لمتابعة الاختبارات وتقدمك الدراسي.",
       },
       { property: "og:title", content: "Sign in to Science Empire" },
       {
