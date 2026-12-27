@@ -46,15 +46,15 @@ import { TeacherLogin } from "@/components/TeacherCodeForm";
 export const Route = createFileRoute("/group-chat")({
   head: () => ({
     meta: [
-      { title: "الدردشة الجماعية | Math Empire" },
+      { title: "الدردشة الجماعية | Science Empire" },
       {
         name: "description",
-        content: "Shared group chat for Math Empire students — messages, images and study files.",
+        content: "Shared group chat for Science Empire students — messages, images and study files.",
       },
-      { property: "og:title", content: "الدردشة الجماعية | Math Empire" },
+      { property: "og:title", content: "الدردشة الجماعية | Science Empire" },
       {
         property: "og:description",
-        content: "A members-only group chat where Math Empire students talk and share study files.",
+        content: "A members-only group chat where Science Empire students talk and share study files.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
