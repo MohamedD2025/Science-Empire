@@ -121,12 +121,6 @@ const features = [
   },
 ];
 
-const units = [
-  "الوحدة الأولى: الأعداد والعمليات عليها",
-  "الوحدة الثانية: الجبر",
-  "الوحدة الثالثة: الهندسة",
-  "الوحدة الرابعة: الإحصاء",
-];
 
 const testSteps = [
   {
@@ -157,24 +151,9 @@ function AboutPage() {
             عن <En>Science Empire</En>
           </h1>
           <p className="mt-5 text-base leading-8 text-muted-foreground">
-            <En>Science Empire</En> منصة تعليمية لمساعدة طلاب الصف الثالث الإعدادي في مصر على
-            المذاكرة بطريقة منظمة وتفاعلية. هتلاقي فيها اختبارات على المنهج، ومساعد ذكي اسمه{" "}
-            <En>MODY</En>، ومحتوى دراسي وفيديوهات، ومجتمع ودردشة مع زملائك، وأدوات للمدرس لمتابعة
-            الطلاب وإضافة الأسئلة والمحتوى الدراسي.
+            <En>Science Empire</En> منصة مستقلة تضم أدوات للطلاب والمدرس، مثل الحسابات والاختبارات
+            والمجتمع والدردشة وإدارة الملفات. يمكن للمدرس إضافة المحتوى عند الحاجة.
           </p>
-          <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            المنصة مرتبطة بمنهج الصف الثالث الإعدادي، وبتغطي الوحدات التالية:
-          </p>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {units.map((unit) => (
-              <li
-                key={unit}
-                className="rounded-lg border border-border bg-card/50 px-4 py-3 text-sm"
-              >
-                {unit}
-              </li>
-            ))}
-          </ul>
         </header>
 
         <section className="mt-12">
