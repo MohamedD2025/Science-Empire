@@ -31,10 +31,8 @@ export const Route = createFileRoute("/about")({
         content: "كل ما تحتاج معرفته عن أقسام Science Empire وطرق استخدامها.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://math-empire-two.vercel.app/about" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://math-empire-two.vercel.app/about" }],
   }),
   component: AboutPage,
 });
