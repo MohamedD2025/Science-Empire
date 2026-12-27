@@ -23,8 +23,13 @@ const JustEarned = lazy(() =>
   import("@/components/MyCertificates").then((module) => ({ default: module.JustEarned })),
 );
 
-export const UNIT_LABEL = "";
-const UNITS: { id: number; label: string }[] = [];
+export const UNIT_LABEL = "الوحدة";
+const UNITS: { id: number; label: string }[] = [
+  { id: 1, label: "الوحدة الأولى" },
+  { id: 2, label: "الوحدة الثانية" },
+  { id: 3, label: "الوحدة الثالثة" },
+  { id: 4, label: "الوحدة الرابعة" },
+];
 const TEST_SIZE = 10;
 
 type Level = "easy" | "medium" | "hard";
