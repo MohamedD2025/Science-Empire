@@ -18,8 +18,8 @@ import {
 export const Route = createFileRoute("/models")({
   head: () => ({
     meta: [
-      { title: "النماذج الاسترشادية | Math Empire" },
-      { name: "description", content: "النماذج الاسترشادية لطلاب Math Empire." },
+      { title: "النماذج الاسترشادية | Science Empire" },
+      { name: "description", content: "النماذج الاسترشادية لطلاب Science Empire." },
     ],
   }),
   component: ModelsPage,
