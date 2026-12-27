@@ -25,12 +25,12 @@ import { VAULT_QUESTION_COUNT, VAULT_REWARD_POINTS } from "@/lib/vault-game.rule
 export const Route = createFileRoute("/vault")({
   head: () => ({
     meta: [
-      { title: "البنك | Math Empire" },
+      { title: "البنك | Science Empire" },
       {
         name: "description",
-        content: "حل خمسة أسئلة رياضيات صعبة وافتح البنك لتحصل على 300 نقطة.",
+        content: "حل خمسة أسئلة صعبة وافتح البنك لتحصل على 300 نقطة.",
       },
-      { property: "og:title", content: "البنك | Math Empire" },
+      { property: "og:title", content: "البنك | Science Empire" },
       { property: "og:description", content: "خمسة أسئلة صعبة تفصلك عن مكافأة 300 نقطة من البنك." },
       { property: "og:type", content: "website" },
       { name: "robots", content: "noindex, nofollow" },
@@ -158,7 +158,7 @@ function VaultPage() {
             <div className="order-2 px-5 pb-6 pt-1 sm:px-8 sm:pb-8 md:order-1 md:py-9">
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1.5 text-xs font-semibold text-amber-200">
                 <Crown className="h-4 w-4" />
-                تحدي Math Empire
+                تحدي Science Empire
               </div>
               <h1 className="mt-4 text-3xl font-black leading-tight text-white sm:text-4xl">
                 افتح البنك
