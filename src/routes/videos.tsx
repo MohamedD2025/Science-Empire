@@ -13,12 +13,12 @@ import { signVideoFiles, teacherDeleteVideo, teacherDeleteAllVideos } from "@/li
 export const Route = createFileRoute("/videos")({
   head: () => ({
     meta: [
-      { title: "الفيديوهات | Math Empire" },
-      { name: "description", content: "Math Empire students share and watch study videos." },
-      { property: "og:title", content: "الفيديوهات | Math Empire" },
+      { title: "الفيديوهات | Science Empire" },
+      { name: "description", content: "Science Empire students share and watch study videos." },
+      { property: "og:title", content: "الفيديوهات | Science Empire" },
       {
         property: "og:description",
-        content: "Upload and watch math study videos with Math Empire classmates.",
+        content: "Upload and watch math study videos with Science Empire classmates.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
