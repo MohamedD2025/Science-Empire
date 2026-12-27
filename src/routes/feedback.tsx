@@ -17,7 +17,10 @@ export const Route = createFileRoute("/feedback")({
   head: () => ({
     meta: [
       { title: "تقييم التطبيق | Science Empire" },
-      { name: "description", content: "قيّم جميع أقسام Science Empire وساعدنا على تطوير تجربة أفضل." },
+      {
+        name: "description",
+        content: "قيّم جميع أقسام Science Empire وساعدنا على تطوير تجربة أفضل.",
+      },
       { property: "og:title", content: "تقييم التطبيق | Science Empire" },
       { property: "og:description", content: "شاركنا تقييمك لكل أقسام Science Empire." },
       { property: "og:type", content: "website" },
