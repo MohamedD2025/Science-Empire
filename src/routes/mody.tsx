@@ -16,13 +16,13 @@ import { getModyChat, sendModyMessage, startModyChat } from "@/lib/mody.function
 export const Route = createFileRoute("/mody")({
   head: () => ({
     meta: [
-      { title: "MODY | مساعدك الذكي في الرياضيات" },
+      { title: "MODY | مساعدك الذكي" },
       {
         name: "description",
         content:
-          "اسأل MODY، مساعد الرياضيات الذكي في Math Empire، عن أي مسألة في منهج الصف الثالث الإعدادي واحصل على شرح خطوة بخطوة.",
+          "اسأل MODY، مساعد الرياضيات الذكي في Science Empire، عن أي مسألة في منهج الصف الثالث الإعدادي واحصل على شرح خطوة بخطوة.",
       },
-      { property: "og:title", content: "MODY | مساعدك الذكي في الرياضيات" },
+      { property: "og:title", content: "MODY | مساعدك الذكي" },
       {
         property: "og:description",
         content: "اكتب مسألتك لـ MODY واحصل على طريقة الحل والشرح والأخطاء الشائعة.",
@@ -234,7 +234,7 @@ function ModyPage() {
               <h1 className="font-display text-lg font-semibold leading-tight tracking-tight">
                 MODY
               </h1>
-              <p className="text-xs text-muted-foreground">مساعدك الذكي في الرياضيات</p>
+              <p className="text-xs text-muted-foreground">مساعدك الذكي</p>
             </div>
           </div>
 
@@ -269,7 +269,7 @@ function ModyPage() {
               </div>
               <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight">MODY</h2>
               <p dir="rtl" className="mt-1 w-full text-center text-sm font-medium text-primary">
-                مساعدك الذكي في الرياضيات
+                مساعدك الذكي
               </p>
               <p dir="rtl" className="mt-3 max-w-md text-center text-sm text-muted-foreground">
                 اسأل <bdi dir="ltr">MODY</bdi> عن أي مسألة رياضيات من منهج الصف الثالث الإعدادي،
@@ -462,9 +462,9 @@ function ModyPage() {
                 onKeyDown={handleKeyDown}
                 textareaRef={inputRef}
                 rows={2}
-                fieldLabel="سؤالك لـ MODY عن مسألة رياضيات"
+                fieldLabel="سؤالك لـ MODY"
                 disabled={pending}
-                placeholder="اكتب مسألتك أو سؤالك في الرياضيات…"
+                placeholder="اكتب سؤالك هنا…"
                 className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
               />
             </div>
