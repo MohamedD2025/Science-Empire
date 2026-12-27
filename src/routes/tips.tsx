@@ -21,17 +21,17 @@ import { useSession } from "@/hooks/useSession";
 export const Route = createFileRoute("/tips")({
   head: () => ({
     meta: [
-      { title: "تريكات الرياضيات | Math Empire" },
+      { title: "التريكات | Science Empire" },
       {
         name: "description",
         content:
-          "60 تريكًا رياضيًا لطلاب الصف الثالث الإعدادي، منها 30 تحديًا متقدمًا تحت عنوان للـشاطرين فقط.",
+          "استعرض التريكات والتحديات المتاحة في مكتبة المنصة.",
       },
-      { property: "og:title", content: "تريكات الرياضيات | Math Empire" },
+      { property: "og:title", content: "التريكات | Science Empire" },
       {
         property: "og:description",
         content:
-          "60 فكرة رياضية بين التريكات الأساسية والتحديات المتقدمة في الجبر والهندسة والمثلثات والإحصاء.",
+          "مكتبة تضم التريكات والتحديات المتاحة على المنصة.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -750,7 +750,7 @@ function TipsPage() {
                 تريكات تخلّي الحل أذكى
               </h1>
               <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
-                60 فكرة رياضية: 30 تريك أساسي، و30 تحديًا ذكيًا للّي عايز يفكر أعمق ويصطاد أفكار
+                استكشف التريكات والتحديات المتاحة في المكتبة.
                 المسائل الصعبة.
               </p>
             </div>
