@@ -69,33 +69,33 @@
   --card-foreground: oklch(0.96 0.01 250);
   --popover: oklch(0.24 0.048 258);
   --popover-foreground: oklch(0.96 0.01 250);
-  --primary: oklch(0.8 0.13 88);
-  --primary-foreground: oklch(0.19 0.045 258);
+  --primary: oklch(0.79 0.14 190);
+  --primary-foreground: oklch(0.16 0.04 258);
   --secondary: oklch(0.29 0.05 258);
   --secondary-foreground: oklch(0.96 0.01 250);
   --muted: oklch(0.29 0.05 258);
   --muted-foreground: oklch(0.72 0.03 250);
-  --accent: oklch(0.62 0.13 165);
+  --accent: oklch(0.72 0.14 155);
   --accent-foreground: oklch(0.16 0.04 258);
   --destructive: oklch(0.62 0.2 25);
   --destructive-foreground: oklch(0.98 0.01 250);
   --border: oklch(0.34 0.045 258);
   --input: oklch(0.3 0.045 258);
-  --ring: oklch(0.8 0.13 88);
-  --chart-1: oklch(0.8 0.13 88);
-  --chart-2: oklch(0.62 0.13 165);
+  --ring: oklch(0.79 0.14 190);
+  --chart-1: oklch(0.79 0.14 190);
+  --chart-2: oklch(0.72 0.14 155);
   --chart-3: oklch(0.6 0.118 240);
   --chart-4: oklch(0.72 0.1 300);
   --chart-5: oklch(0.7 0.15 50);
   --sidebar: oklch(0.22 0.045 258);
   --sidebar-foreground: oklch(0.96 0.01 250);
-  --sidebar-primary: oklch(0.8 0.13 88);
+  --sidebar-primary: oklch(0.79 0.14 190);
   --sidebar-primary-foreground: oklch(0.19 0.045 258);
   --sidebar-accent: oklch(0.29 0.05 258);
   --sidebar-accent-foreground: oklch(0.96 0.01 250);
   --sidebar-border: oklch(0.34 0.045 258);
-  --sidebar-ring: oklch(0.8 0.13 88);
-  --gradient-hero: linear-gradient(160deg, oklch(0.23 0.05 258) 0%, oklch(0.17 0.04 258) 100%);
+  --sidebar-ring: oklch(0.79 0.14 190);
+  --gradient-hero: linear-gradient(160deg, oklch(0.23 0.055 225) 0%, oklch(0.17 0.045 245) 100%);
   --shadow-panel: 0 20px 50px -20px oklch(0.1 0.03 258 / 0.8);
   --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -198,24 +198,24 @@
   }
 }
 
-/* Ultra-bright purple diamond/chrome brand text (header only) */
+/* Science-themed cyan and emerald chrome brand text (header only) */
 .brand-diamond {
   position: relative;
   display: inline-block;
   background-image: linear-gradient(
     100deg,
     #ffffff 0%,
-    #e0d1ff 8%,
-    #a259ff 16%,
-    #6d28d9 26%,
-    #4c1d95 34%,
+    #cffafe 8%,
+    #67e8f9 16%,
+    #0e7490 26%,
+    #155e75 34%,
     #ffffff 42%,
-    #b78aff 50%,
-    #7c3aed 60%,
-    #5b21b6 70%,
+    #a7f3d0 50%,
+    #14b8a6 60%,
+    #047857 70%,
     #ffffff 78%,
-    #a875ff 88%,
-    #6d28d9 100%
+    #5eead4 88%,
+    #0e7490 100%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -224,9 +224,9 @@
   -webkit-text-fill-color: transparent;
   filter:
     drop-shadow(0 0 1px rgba(255, 255, 255, 0.95))
-    drop-shadow(0 0 5px rgba(167, 139, 250, 0.95))
-    drop-shadow(0 0 13px rgba(124, 58, 237, 0.9))
-    drop-shadow(0 0 26px rgba(91, 33, 182, 0.55));
+    drop-shadow(0 0 5px rgba(103, 232, 249, 0.95))
+    drop-shadow(0 0 13px rgba(20, 184, 166, 0.9))
+    drop-shadow(0 0 26px rgba(4, 120, 87, 0.55));
   animation: brand-shimmer 5s ease-in-out infinite;
 }
 
