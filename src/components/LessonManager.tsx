@@ -15,10 +15,10 @@ import { MarkdownText } from "@/components/MarkdownText";
 type FileRef = { path: string; name: string; size: number };
 const UNIT_NAMES = [
   "",
-  "الوحدة الأولى: الأعداد والعمليات عليها",
-  "الوحدة الثانية: الجبر",
-  "الوحدة الثالثة: الهندسة",
-  "الوحدة الرابعة: الإحصاء",
+  "الوحدة الأولى",
+  "الوحدة الثانية",
+  "الوحدة الثالثة",
+  "الوحدة الرابعة",
 ];
 const field =
   "w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary";
