@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSession } from "@/hooks/useSession";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  FileCheck,
+  Atom,
   BookOpen,
   Users,
   MessagesSquare,
@@ -26,7 +26,7 @@ import { ModyIcon } from "@/components/ModyIcon";
 import { syncApplicationBadge } from "@/lib/push-notifications";
 
 const mainTabs = [
-  { to: "/", label: "الاختبارات", icon: FileCheck, exact: true },
+  { to: "/", label: "الاختبارات", icon: Atom, exact: true },
   { to: "/comprehensive-exam", label: "امتحان بمؤقت", icon: Timer },
   { to: "/vault", label: "البنك", icon: Landmark },
   { to: "/lessons", label: "الدروس", icon: BookOpen },
