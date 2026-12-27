@@ -20,7 +20,7 @@ export const Route = createFileRoute("/mody")({
       {
         name: "description",
         content:
-          "اسأل MODY، مساعد الرياضيات الذكي في Science Empire، عن أي مسألة في منهج الصف الثالث الإعدادي واحصل على شرح خطوة بخطوة.",
+          "اسأل MODY عن سؤالك الدراسي أو أرفق صورة للسؤال.",
       },
       { property: "og:title", content: "MODY | مساعدك الذكي" },
       {
@@ -272,7 +272,7 @@ function ModyPage() {
                 مساعدك الذكي
               </p>
               <p dir="rtl" className="mt-3 max-w-md text-center text-sm text-muted-foreground">
-                اسأل <bdi dir="ltr">MODY</bdi> عن أي مسألة رياضيات من منهج الصف الثالث الإعدادي،
+                اسأل <bdi dir="ltr">MODY</bdi> عن سؤالك الدراسي أو أرفق صورة للسؤال،
                 وهيشرح لك طريقة الحل خطوة بخطوة.
               </p>
 
