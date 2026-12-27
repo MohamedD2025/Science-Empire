@@ -18,7 +18,7 @@ export const Route = createFileRoute("/videos")({
       { property: "og:title", content: "الفيديوهات | Science Empire" },
       {
         property: "og:description",
-        content: "Upload and watch math study videos with Science Empire classmates.",
+        content: "Upload and watch videos with Science Empire classmates.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -125,268 +125,6 @@ function useUploadState() {
   );
 }
 
-type CurriculumCategory = "الجبر" | "الهندسة" | "حساب المثلثات" | "الإحصاء";
-
-type CurriculumVideo = {
-  id: string;
-  title: string;
-  category: CurriculumCategory;
-  unit: string;
-  lesson: string;
-  description: string;
-};
-
-const CURRICULUM_VIDEOS: CurriculumVideo[] = [
-  {
-    id: "6_CU-QecWtM",
-    title: "قوى القوى",
-    category: "الجبر",
-    unit: "الوحدة الأولى",
-    lesson: "الدرس الأول",
-    description: "شرح قوى القوى وأفكار الدرس الأساسية للصف الثالث الإعدادي 2027.",
-  },
-  {
-    id: "9DjsUJutmLA",
-    title: "المعادلات الأسية",
-    category: "الجبر",
-    unit: "الوحدة الأولى",
-    lesson: "الدرس الثاني",
-    description: "شرح طرق حل المعادلات الأسية باستخدام خواص الأسس.",
-  },
-  {
-    id: "7yRlJg0Jwu8",
-    title: "الدالة التربيعية",
-    category: "الجبر",
-    unit: "الوحدة الثانية",
-    lesson: "الدرس الأول",
-    description: "شرح الدالة التربيعية ورسم منحناها ورأس الدالة.",
-  },
-  {
-    id: "QHEDHEbjfVc",
-    title: "مجموعة الأصفار الحقيقية لدوال كثيرات الحدود",
-    category: "الجبر",
-    unit: "الوحدة الثانية",
-    lesson: "الدرس الثاني",
-    description: "شرح مجموعة الأصفار الحقيقية لدوال كثيرات الحدود.",
-  },
-  {
-    id: "Sw2GBq0ehXY",
-    title: "دوال الكسور الجبرية النسبية",
-    category: "الجبر",
-    unit: "الوحدة الثانية",
-    lesson: "الدرس الثالث",
-    description: "شرح دوال الكسور الجبرية النسبية وأهم أفكارها.",
-  },
-  {
-    id: "eSrhrgOgtQI",
-    title: "المجال المشترك وتساوي دوال الكسور الجبرية النسبية",
-    category: "الجبر",
-    unit: "الوحدة الثانية",
-    lesson: "الدرس الرابع",
-    description: "شرح المجال المشترك وتساوي دوال الكسور الجبرية النسبية.",
-  },
-  {
-    id: "tXNEviU8O6k",
-    title: "العمليات على الكسور الجبرية النسبية: الجمع والطرح",
-    category: "الجبر",
-    unit: "الوحدة الثانية",
-    lesson: "الدرس الخامس",
-    description: "شرح جمع وطرح الكسور الجبرية النسبية.",
-  },
-  {
-    id: "-TRvbv701sg",
-    title: "العمليات على الكسور الجبرية النسبية: الضرب والقسمة",
-    category: "الجبر",
-    unit: "الوحدة الثانية",
-    lesson: "الدرس السادس",
-    description: "شرح ضرب وقسمة الكسور الجبرية النسبية.",
-  },
-  {
-    id: "3p5pzPheGSw",
-    title: "تشابه المضلعات",
-    category: "الهندسة",
-    unit: "الوحدة الثالثة",
-    lesson: "الدرس الأول",
-    description: "شروط تشابه المضلعات وتحديد الأضلاع والزوايا المتناظرة.",
-  },
-  {
-    id: "P_2MwwGGi3M",
-    title: "تشابه المثلثات: الحالة الأولى",
-    category: "الهندسة",
-    unit: "الوحدة الثالثة",
-    lesson: "الدرس الثاني — الجزء الأول",
-    description: "شرح الحالة الأولى من تشابه المثلثات.",
-  },
-  {
-    id: "wYqZ4HGdmMU",
-    title: "تشابه المثلثات: الحالة الثانية",
-    category: "الهندسة",
-    unit: "الوحدة الثالثة",
-    lesson: "الدرس الثاني — الجزء الثاني",
-    description: "استكمال شرح تشابه المثلثات والحالة الثانية.",
-  },
-  {
-    id: "JoY2Qi9Owk0",
-    title: "النسب المثلثية للزاوية الحادة",
-    category: "حساب المثلثات",
-    unit: "الوحدة الثالثة",
-    lesson: "الدرس الرابع",
-    description: "شرح النسب المثلثية الأساسية للزاوية الحادة.",
-  },
-  {
-    id: "y1rFGe4RirA",
-    title: "النسب المثلثية لبعض الزوايا الخاصة",
-    category: "حساب المثلثات",
-    unit: "الوحدة الثالثة",
-    lesson: "الدرس الخامس",
-    description: "شرح النسب المثلثية للزوايا الخاصة والتطبيق عليها.",
-  },
-  {
-    id: "q_OT_EEACc8",
-    title: "العلاقة بين ميلي المستقيمين المتوازيين والمتعامدين",
-    category: "الهندسة",
-    unit: "الوحدة الثالثة",
-    lesson: "الدرس السادس",
-    description: "العلاقة بين ميول المستقيمات المتوازية والمتعامدة مع أمثلة.",
-  },
-  {
-    id: "SgNbOqVZdFA",
-    title: "معادلة الخط المستقيم",
-    category: "الهندسة",
-    unit: "الوحدة الثالثة",
-    lesson: "الدرس السابع",
-    description: "صور معادلة المستقيم وكيفية إيجادها من الميل أو من نقطتين.",
-  },
-  {
-    id: "rp0si6Q2Ba0",
-    title: "شرح الوحدة الرابعة إحصاء بالكامل",
-    category: "الإحصاء",
-    unit: "الوحدة الرابعة",
-    lesson: "شرح الوحدة كاملة",
-    description: "شرح كامل لوحدة الإحصاء للصف الثالث الإعدادي الترم الأول 2027.",
-  },
-];
-
-function CurriculumVideoLibrary() {
-  const [category, setCategory] = useState<"الكل" | CurriculumCategory>("الكل");
-  const [activeId, setActiveId] = useState(CURRICULUM_VIDEOS[0]!.id);
-  const categories: ("الكل" | CurriculumCategory)[] = [
-    "الكل",
-    "الجبر",
-    "الهندسة",
-    "حساب المثلثات",
-    "الإحصاء",
-  ];
-  const filtered =
-    category === "الكل"
-      ? CURRICULUM_VIDEOS
-      : CURRICULUM_VIDEOS.filter((video) => video.category === category);
-  const activeVideo = filtered.find((video) => video.id === activeId) ?? filtered[0]!;
-
-  return (
-    <section className="panel mt-5 overflow-hidden">
-      <div className="space-y-3 border-b border-border p-4">
-        <div>
-          <h2 className="text-lg font-semibold">شرح منهج الرياضيات — مستر محمد إبراهيم</h2>
-          <p className="mt-1 text-xs text-muted-foreground">
-            منهج الصف الثالث الإعدادي 2026/2027 · الترم الأول · من قناة مستر محمد إبراهيم الرسمية
-          </p>
-        </div>
-        <div className="flex gap-2 overflow-x-auto pb-1" aria-label="تصنيف فيديوهات المنهج">
-          {categories.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setCategory(item)}
-              aria-pressed={category === item}
-              className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
-                category === item
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div
-        className="grid gap-4 p-3 sm:p-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(260px,0.9fr)]"
-        dir="rtl"
-      >
-        <div className="min-w-0 space-y-3">
-          <div className="aspect-video overflow-hidden rounded-xl bg-black">
-            <iframe
-              key={activeVideo.id}
-              src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?rel=0`}
-              title={activeVideo.title}
-              loading="lazy"
-              className="h-full w-full border-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </div>
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <span className="rounded-full bg-primary/10 px-2 py-1 text-primary">
-                {activeVideo.category}
-              </span>
-              <span>
-                {activeVideo.unit} · {activeVideo.lesson}
-              </span>
-            </div>
-            <h3 className="font-semibold">{activeVideo.title}</h3>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {activeVideo.description}
-            </p>
-            <a
-              href={`https://www.youtube.com/watch?v=${activeVideo.id}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex pt-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
-            >
-              فتح الفيديو على يوتيوب
-            </a>
-          </div>
-        </div>
-
-        <div className="max-h-[540px] space-y-2 overflow-y-auto overscroll-contain pe-0.5">
-          {filtered.map((video, index) => (
-            <button
-              key={video.id}
-              type="button"
-              onClick={() => setActiveId(video.id)}
-              aria-pressed={activeVideo.id === video.id}
-              className={`flex w-full items-start gap-3 rounded-xl border p-3 text-start transition-colors ${
-                activeVideo.id === video.id
-                  ? "border-primary bg-primary/10"
-                  : "border-border bg-background/50 hover:border-primary/50"
-              }`}
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-xs font-semibold tabular-nums">
-                {index + 1}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium leading-relaxed">{video.title}</span>
-                <span className="mt-1 block text-xs text-muted-foreground">
-                  {video.unit} · {video.lesson}
-                </span>
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <p className="border-t border-border px-4 py-3 text-[11px] leading-relaxed text-muted-foreground">
-        كل الشروحات في القائمة من قناة مستر محمد إبراهيم. لم أجد فيديو منشورًا مستقلًا للدرس الثالث
-        من الوحدة الثالثة حتى تاريخ 3 ديسمبر 2026. تشغيل الفيديو يتم داخل الموقع، ويمكن فتحه على
-        يوتيوب عند الحاجة.
-      </p>
-    </section>
-  );
-}
-
 function VideosPage() {
   const { session, loading } = useSession();
   const [token, setToken] = useState<string | null>(null);
@@ -421,7 +159,6 @@ function VideosPage() {
             }}
           />
         )}
-        <CurriculumVideoLibrary />
         <div className="mt-6">
           {loading ? (
             <div className="flex justify-center py-16">
@@ -435,8 +172,7 @@ function VideosPage() {
           ) : (
             <div className="panel p-6 text-center">
               <p className="text-muted-foreground">
-                تقدر تشاهد دروس المنهج بدون تسجيل دخول. سجّل الدخول لرفع فيديوهاتك ومشاهدتها مع
-                زملائك.
+                سجّل الدخول لرفع فيديوهاتك ومشاهدتها مع زملائك.
               </p>
               <Link to="/auth" className={`${btn} mt-4 inline-block`}>
                 تسجيل الدخول لرفع فيديو
