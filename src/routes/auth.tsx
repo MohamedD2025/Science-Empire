@@ -6,16 +6,16 @@ import { useSession } from "@/hooks/useSession";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "تسجيل الدخول | Math Empire للرياضيات" },
+      { title: "تسجيل الدخول | Science Empire للعلوم" },
       {
         name: "description",
         content:
-          "سجّل الدخول أو أنشئ حسابك في Math Empire لتبدأ اختبارات رياضيات الصف الثالث الإعدادي وتتابع مستواك.",
+          "سجّل الدخول أو أنشئ حسابك في Science Empire لمتابعة الاختبارات وتقدمك الدراسي.",
       },
-      { property: "og:title", content: "Sign in to Math Empire" },
+      { property: "og:title", content: "Sign in to Science Empire" },
       {
         property: "og:description",
-        content: "أنشئ حسابك وابدأ مذاكرة الرياضيات مع اختبارات ومساعد ذكي.",
+        content: "أنشئ حسابك وابدأ استخدام الاختبارات والمساعد الذكي ومجتمع الطلاب.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -42,17 +42,17 @@ export function AuthScreen() {
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <img
-            src="/icon-192-82.webp"
-            alt="Math Empire logo"
+            src="/science-empire.svg"
+            alt="Science Empire logo"
             width={192}
             height={192}
             fetchPriority="high"
             decoding="async"
             className="mx-auto mb-4 h-20 w-auto"
           />
-          <h1 className="text-3xl font-semibold">Math Empire</h1>
+          <h1 className="text-3xl font-semibold">Science Empire</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            منصة رياضيات للصف الثالث الإعدادي خاصة بالمعلم القدير:{" "}
+            منصة تعليمية للصف الثالث الإعدادي خاصة بالمعلم القدير:{" "}
             <span className="gold-credit" style={{ fontSize: "1.45rem" }}>
               محمد سامي برسيم
             </span>
