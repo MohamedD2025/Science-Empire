@@ -12,12 +12,12 @@ export function TipOfTheDay() {
   }, []);
 
   return (
-    <section aria-label="معلومة رياضية اليوم" className="border-b border-border/70 bg-card/60">
+    <section aria-label="معلومة اليوم" className="border-b border-border/70 bg-card/60">
       <div className="ml-auto flex w-fit max-w-5xl items-start gap-3 px-5 py-3 sm:items-center">
         <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-primary sm:mt-0" aria-hidden />
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
           <span className="font-display text-xs font-semibold uppercase tracking-widest text-primary">
-            معلومة رياضية اليوم
+            معلومة اليوم
           </span>
           <p className="text-sm leading-relaxed text-foreground" dir="rtl">
             {TIPS[index]}
