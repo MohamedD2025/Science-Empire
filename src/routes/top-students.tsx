@@ -29,7 +29,7 @@ import { getTopStudentsContent, teacherSaveTopStudentsContent } from "@/lib/top-
 export const Route = createFileRoute("/top-students")({
   head: () => ({
     meta: [
-      { title: "ازاي تبقى من الأوائل | Math Empire" },
+      { title: "ازاي تبقى من الأوائل | Science Empire" },
       {
         name: "description",
         content: "100 نصيحة عملية تساعدك تنظم وقتك وتذاكر بذكاء وتستعد للامتحانات.",
@@ -299,7 +299,7 @@ function TopStudentsPage() {
         <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold tracking-wide text-primary">
-              MATH EMPIRE · STUDY SMART
+              SCIENCE EMPIRE · STUDY SMART
             </p>
             <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
               ازاي تبقى من الأوائل
