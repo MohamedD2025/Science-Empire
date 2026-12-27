@@ -1,7 +1,7 @@
 {
-  "name": "Math Empire | رياضيات الصف الثالث الإعدادي",
-  "short_name": "Math Empire",
-  "description": "Math Empire منصة لتعلم الرياضيات لطلاب الصف الثالث الإعدادي: اختبارات ومساعد ذكي MODY ومجتمع لطلاب الرياضيات.",
+  "name": "Science Empire | منصة العلوم للصف الثالث الإعدادي",
+  "short_name": "Science Empire",
+  "description": "Science Empire منصة تعليمية تفاعلية للصف الثالث الإعدادي، تضم اختبارات ومساعدًا ذكيًا ومجتمعًا للطلاب.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -9,12 +9,12 @@
   "orientation": "portrait",
   "dir": "rtl",
   "lang": "ar",
-  "theme_color": "#0f172a",
-  "background_color": "#0f172a",
+  "theme_color": "#0b172b",
+  "background_color": "#0b172b",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/science-empire.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/science-empire.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/science-empire.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/science-empire.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }
