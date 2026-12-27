@@ -49,12 +49,14 @@ export const Route = createFileRoute("/group-chat")({
       { title: "الدردشة الجماعية | Science Empire" },
       {
         name: "description",
-        content: "Shared group chat for Science Empire students — messages, images and study files.",
+        content:
+          "Shared group chat for Science Empire students — messages, images and study files.",
       },
       { property: "og:title", content: "الدردشة الجماعية | Science Empire" },
       {
         property: "og:description",
-        content: "A members-only group chat where Science Empire students talk and share study files.",
+        content:
+          "A members-only group chat where Science Empire students talk and share study files.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
