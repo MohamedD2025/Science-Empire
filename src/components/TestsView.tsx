@@ -470,7 +470,6 @@ export function TestsView() {
     setChoice(null);
     setSubmitted(false);
     setBadJoke(null);
-    setMathFact(null);
     setAttemptId(null);
     setDone(false);
   }
@@ -546,12 +545,7 @@ export function TestsView() {
       setBadJoke(
         wrongCount % 5 === 0 ? BAD_JOKES[Math.floor(Math.random() * BAD_JOKES.length)]! : null,
       );
-      setMathFact(null);
     } else {
-      const correctCount =
-        questions.filter(
-          (question) => question.selected !== undefined && question.selected === question.answer,
-        ).length + 1;
       setBadJoke(null);
     }
     // A question sent to MODY is still answerable, but never earns points.
