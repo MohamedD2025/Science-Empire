@@ -24,14 +24,12 @@ export const Route = createFileRoute("/tips")({
       { title: "التريكات | Science Empire" },
       {
         name: "description",
-        content:
-          "استعرض التريكات والتحديات المتاحة في مكتبة المنصة.",
+        content: "استعرض التريكات والتحديات المتاحة في مكتبة المنصة.",
       },
       { property: "og:title", content: "التريكات | Science Empire" },
       {
         property: "og:description",
-        content:
-          "مكتبة تضم التريكات والتحديات المتاحة على المنصة.",
+        content: "مكتبة تضم التريكات والتحديات المتاحة على المنصة.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -750,8 +748,7 @@ function TipsPage() {
                 تريكات تخلّي الحل أذكى
               </h1>
               <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
-                استكشف التريكات والتحديات المتاحة في المكتبة.
-                المسائل الصعبة.
+                استكشف التريكات والتحديات المتاحة في المكتبة، وتصفّح أقسامها المختلفة.
               </p>
             </div>
             <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-primary/30 bg-background/70 text-primary shadow-inner sm:h-24 sm:w-24">
