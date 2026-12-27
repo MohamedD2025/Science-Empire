@@ -32,10 +32,10 @@ type FileRef = { path: string; name: string; size: number };
 type Row = { lesson: string; unit: number; title: string; body: string; files: FileRef[] };
 const UNIT_NAMES = [
   "",
-  "الوحدة الأولى: الأعداد والعمليات عليها",
-  "الوحدة الثانية: الجبر",
-  "الوحدة الثالثة: الهندسة",
-  "الوحدة الرابعة: الإحصاء",
+  "الوحدة الأولى",
+  "الوحدة الثانية",
+  "الوحدة الثالثة",
+  "الوحدة الرابعة",
 ];
 
 function LessonsPage() {
