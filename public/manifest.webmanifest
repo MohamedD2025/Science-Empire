@@ -12,9 +12,6 @@
   "theme_color": "#0b172b",
   "background_color": "#0b172b",
   "icons": [
-    { "src": "/science-empire.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "/science-empire.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "/science-empire.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
     { "src": "/science-empire.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }
