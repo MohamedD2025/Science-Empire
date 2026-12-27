@@ -25,10 +25,10 @@ import {
 export const Route = createFileRoute("/important-points")({
   head: () => ({
     meta: [
-      { title: "أهم 50 نقطة في المنهج | Math Empire" },
+      { title: "أهم 50 نقطة في المنهج | Science Empire" },
       {
         name: "description",
-        content: "مراجعة منظمة لأهم 50 معلومة وقاعدة في رياضيات الصف الثالث الإعدادي.",
+        content: "مراجعة منظمة لأهم 50 نقطة في المنهج الدراسي.",
       },
     ],
   }),
@@ -244,13 +244,13 @@ function ImportantPointsPage() {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold tracking-wide text-primary">
-              MATH EMPIRE · QUICK REVISION
+              SCIENCE EMPIRE · QUICK REVISION
             </p>
             <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
               أهم 50 نقطة في المنهج
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              مراجعة منظمة لأهم القواعد والمعلومات في رياضيات الصف الثالث الإعدادي.
+              مراجعة منظمة لأهم 50 نقطة في المنهج الدراسي.
             </p>
           </div>
           {token ? (
