@@ -16,16 +16,16 @@ import { AppHeader } from "@/components/AppHeader";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "الأمان والخصوصية | Math Empire" },
+      { title: "الأمان والخصوصية | Science Empire" },
       {
         name: "description",
         content:
-          "تعرف على بيانات التسجيل والخصوصية وما يظهر للآخرين وكيفية حذف حسابك في Math Empire.",
+          "تعرف على بيانات التسجيل والخصوصية وما يظهر للآخرين وكيفية حذف حسابك في Science Empire.",
       },
-      { property: "og:title", content: "الأمان والخصوصية | Math Empire" },
+      { property: "og:title", content: "الأمان والخصوصية | Science Empire" },
       {
         property: "og:description",
-        content: "شرح واضح لما يطلبه Math Empire من بيانات وكيفية التعامل معها.",
+        content: "شرح واضح لما يطلبه Science Empire من بيانات وكيفية التعامل معها.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -72,7 +72,7 @@ function PrivacyPage() {
             صفحة عامة — لا تحتاج إلى تسجيل دخول
           </div>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            الأمان والخصوصية في <bdi dir="ltr">Math Empire</bdi>
+            الأمان والخصوصية في <bdi dir="ltr">Science Empire</bdi>
           </h1>
           <p className="mt-4 text-base leading-8 text-muted-foreground">
             من حقك تعرف ما الذي يطلبه التطبيق، وما الذي قد يُحفظ عند استخدامه، ومن يمكنه رؤية
@@ -200,7 +200,7 @@ function PrivacyPage() {
             <div>
               <h2 className="font-semibold">ملاحظة حول دقة المعلومات</h2>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                توضح هذه الصفحة البيانات والوظائف الظاهرة في كود النسخة الحالية من Math Empire. قد
+                توضح هذه الصفحة البيانات والوظائف الظاهرة في كود النسخة الحالية من Science Empire. قد
                 تتغير الممارسات مع التحديثات أو إعدادات مزودي الخدمة، وقد تحتفظ خدمات الاستضافة
                 بسجلات تشغيل أو نسخ احتياطية وفق مددها؛ لذلك لا نَعِد بحذف فوري من كل نسخة احتياطية
                 أو سجل خارجي.
